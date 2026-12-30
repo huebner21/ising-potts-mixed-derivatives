@@ -1,0 +1,35 @@
+import PottsMixed
+
+#print axioms PottsMixed.linear_mul_X
+#print axioms PottsMixed.taylor
+#print axioms PottsMixed.euler
+#print axioms PottsMixed.occurs
+#print axioms PottsMixed.lower_degree
+#print axioms PottsMixed.minimal_exists
+#print axioms PottsMixed.evaluated_partial
+#print axioms PottsMixed.coeff_cut
+#print axioms PottsMixed.leading_mul
+#print axioms PottsMixed.linearization
+#print axioms PottsMixed.firstCost
+#print axioms PottsMixed.nonconstant
+#print axioms PottsMixed.noRelation
+#print axioms PottsMixed.faceEstimate
+#print axioms PottsMixed.faceGap
+#print axioms PottsMixed.peakCost
+#print axioms PottsMixed.peakMax
+#print axioms PottsMixed.peakGap
+#print axioms PottsMixed.gapAfterRemainder
+#print axioms PottsMixed.joinCost
+#print axioms PottsMixed.excludesProducts
+#print axioms PottsMixed.planarEndpoint
+#print axioms PottsMixed.tiedIdentity
+#print axioms PottsMixed.tiedPower
+#print axioms PottsMixed.tiedGap
+#print axioms PottsMixed.JetSpecialize.exists_minor
+#print axioms PottsMixed.JetSpecialize.independent_of_minor
+#print axioms PottsMixed.JetSpecialize.small_ring_minor
+#print axioms PottsMixed.JetSpecialize.specialize
+#print axioms PottsMixed.JetSpecialize.specialize_all
+#print axioms PottsMixed.JetSpecialize.specialize_generic
+#print axioms PottsMixed.finiteCriterion
+#print axioms PottsMixed.criterion
