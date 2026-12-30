@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,tikz}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\PaperTitle}{Algebraic independence of mixed derivatives of Ising and Potts pressures}
+\newcommand{\ShortTitle}{Mixed derivatives of Ising and Potts pressures}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={K. Hübner},
+ pdfsubject={Mathematical physics and differential algebra},pdfkeywords={Ising model, Potts model, mixed derivatives, algebraic independence}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ShortTitle}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+
+\newcommand{\jet}{\mathcal J}
+
+\newcommand{\spanq}{\operatorname{span}_{\Q}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries Algebraic independence of mixed derivatives\\of Ising and Potts pressures\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\begin{abstract}
+We prove that no polynomial identity expresses the bond energy of the cubic Ising model in terms of its magnetization, susceptibility and finitely many higher field responses at a fixed coupling \(K>0\) whenever \(e^{-2K}\) is transcendental. This covers every positive algebraic \(K\) and all but countably many positive real \(K\). More generally, in spatial dimensions \(d\ge2\) the pressures and all their distinct mixed field and coupling derivatives are jointly algebraically independent as functions of a common positive field for any finite list of distinct dimension--coupling pairs with positive algebraic couplings. Along a temperature scan with irrational field-to-exchange ratio, the result also separates the heat capacity from the magnetic responses. We obtain these conclusions from a theorem for families of Potts models. Earlier obstructions to differential equations for individual observables leave open the possibility of relations between them. To distinguish both the models and the differentiation orders, we vary the side lengths of a cube and of a partial layer on one face. In two dimensions we instead separate the contributions from nearly square droplets of different sizes.
+\end{abstract}
+
+\section{Can magnetic measurements determine the energy?}
+
+Consider a ferromagnet in a box \(\Lambda\) of the hypercubic lattice \(\Z^d\), where \(d\ge2\) is the spatial dimension. Each site carries a spin \(\sigma_i=\pm1\). With exchange energy \(J>0\), uniform field \(H\) and free boundaries, the Ising Hamiltonian is
+\[
+ \mathcal H_\Lambda(\sigma)=-J\sum_{\{i,j\}\in E_\Lambda}\sigma_i\sigma_j
+                  -H\sum_{i\in\Lambda}\sigma_i .
+\]
+The edge set \(E_\Lambda\) contains each nearest-neighbour bond inside the box once. At inverse temperature \(\beta=1/(k_{\rm B}T)\) the reduced coupling and field are \(K=\beta J\) and \(h=\beta H\). The dimensionless pressure per site is
+\[
+ p_d(K,h)=\lim_{\Lambda\uparrow\Z^d}\frac{1}{|\Lambda|}
+       \log\sum_\sigma e^{-\beta\mathcal H_\Lambda(\sigma)} .
+\]
+We take the limit through cubes. At \(K,h>0\) the pressure is real analytic \cite[Corollary 1.4]{Ott}. Its field derivatives give the magnetization \(M=\partial_h p_d\) and the reduced susceptibility \(\partial_h M\). Its coupling derivative \(\partial_K p_d\) sums the \(d\) bond correlations in the positive coordinate directions, so the exchange energy per site is \(-J\partial_K p_d\).
+
+Suppose we know the entire magnetization curve on an interval of fields. Can we recover the exchange energy at each field from the magnetization and finitely many of its derivatives there? We ask whether an exact polynomial equation can do this, even implicitly, and even with the corresponding data for other dimensions or other couplings. Our first theorem excludes all such equations at the couplings specified below.
+
+\begin{theorem}[Several systems at a common field]\label{th:ising}
+Let \((d_i,K_i)\) be finitely many distinct pairs, with \(d_i\ge2\) integers and \(K_i>0\) real algebraic numbers. The functions
+\[
+ h\longmapsto(\partial_h^a\partial_K^b p_{d_i})(K_i,h),
+ \qquad a,b\in\N_0,
+\]
+are jointly algebraically independent over \(\C(h)\) on every open interval in \(h>0\).
+\end{theorem}
+
+When the lattices share one coupling \(K\), it suffices that \(e^{-2K}\) be transcendental. Only countably many positive \(K\) fail this test. The common bond weight specialization following Theorem~\ref{th:potts} gives this extension with \(q_i=2\), \(c_i=\mu_i=1\) and \(U=e^{-2h}\). The rest of the proof of Theorem~\ref{th:ising} is unchanged.
+
+Algebraic independence means that no nonzero polynomial in finitely many distinct entries vanishes identically. The indices \(a,b\) are nonnegative integers. Order zero counts the pressure itself. The derivatives are taken in independent variables before fixing \(K\). For example, the theorem allows the cubic lattice at \(K\) and \(2K\) in the same polynomial, even though the second bond weight is the square of the first. It also excludes rational formulas after clearing denominators. The assertion concerns functions on an interval and gives no arithmetic conclusion about the values at a single field or about a zero-field critical coupling.
+
+\begin{theorem}[Varying physical temperature]\label{th:scan}
+Let \(d\ge2\), \(J>0\), \(H\ne0\) and \(|H|/J\notin\Q\). All the functions
+\[
+ \beta\longmapsto(\partial_h^a\partial_K^b p_d)(\beta J,\beta H),
+ \qquad a,b\in\N_0,
+\]
+are algebraically independent over \(\C(\beta)\) on every open interval of positive inverse temperatures. The assertion holds jointly for finitely many distinct triples \((d_i,J_i,|H_i|)\) if the rational spans of the \(J_i\)'s and of the \(|H_i|\)'s intersect only at zero.
+\end{theorem}
+
+Both theorems allow coefficients that are differentially algebraic in the running variable, in the local sense made precise in Section~\ref{sec:physical}. In particular this covers rational functions of the usual Boltzmann weights. No critical exponents enter the arguments.
+
+\subsection{Which relations were still possible?}
+
+Proving that a function satisfies no algebraic ordinary differential equation rules out polynomial relations among its own successive derivatives. Two such functions may nevertheless satisfy a joint relation, as \(f\) and \(f+1\) illustrate. For the Ising pressure, a field equation involves \(p_d,M,\partial_h M,\ldots\), but it leaves open a relation involving the exchange energy as well. This distinction also matters when comparing lattices.
+
+Luo and Tian \cite{LT1,LT2} used the relation between droplet volume and boundary to rule out differential equations for Ising observables. In \cite[Theorem 1]{LT2} they fix the reduced field \(h\ne0\) and vary \(K\). For the square lattice they exclude algebraic differential equations for the pressure and for the magnetization separately. Their Theorem~4 covers every dimension \(d\ge2\) when the fugacity \(e^{-2|h|}\) is algebraic with a real conjugate greater than one. Theorem~\ref{th:ising} varies \(h\) at fixed \(K\). Our Potts theorem also has a specialization in their direction, Theorem~\ref{th:potts}(2), which treats the observables jointly but imposes restrictions on the fixed field. In the plane Luo and Tian cover every nonzero real reduced field. The parameter called \(q\) in their Theorem~4 is a field fugacity. Here \(q\) denotes the number of Potts colours.
+
+In the field direction Li, Li, Qi and Sun \cite[Theorem 6.6]{LLQS2} already exclude algebraic differential equations for one cubic Ising pressure when \(e^{-4K}\) is transcendental. This includes every positive algebraic \(K\). We use ideas from their Lemmas G.2 and G.3 to truncate series and specialize a parameter. Their work on anisotropic interactions \cite{LLQS1} concerns different exchange directions at zero field.
+
+For a single planar Ising model the ALLVERSE Team \cite[end of Section 4]{Allverse} already deduces formal independence of mixed derivatives. Helminen \cite[Theorem 1.2(1)]{Helminen} treats the pressure, magnetization and susceptibility individually along irrational temperature scans in the plane. Combining these ideas leads naturally to the single planar case of Theorem~\ref{th:scan}.
+
+The advance here is a joint theorem for mixed field and exchange responses, including dimensions three and higher. It compares different lattices, couplings and, with the normalization in Section~\ref{sec:formal}, Potts colour counts. The proof must distinguish models even when the leading relation between droplet volume and surface cost is the same. Sections~8 and~9 explain the consequences for exact formulas and thermodynamic observables.
+
+\newpage
+\subsection{Why two geometric parameters are needed}
+In the Ising model at \(h>0\), reverse a connected set of \(n\) spins in an otherwise positive configuration. If \(s\) bonds cross its boundary, the relative weight of this droplet is \(t^n x^s\), where \(t=e^{-2h}\) and \(x=e^{-2K}\). Logarithmic differentiation multiplies this monomial by \(n\) or \(s\). A cube of side \(L\) gives \(n=L^d\) and \(s=2dL^{d-1}\), which satisfy a polynomial identity. Testing cubes alone could therefore miss a nonzero polynomial in the two differentiation orders. We attach a smaller layer of adjustable side \(m\). The resulting pairs
+\[
+               (n,s)=(L^d+m^{d-1},\,2dL^{d-1}+2(d-1)m^{d-2})
+\]
+escape every fixed algebraic curve in a suitable range of \(L,m\). The same layer also separates models with different scales but equal leading growth. The planar proof instead uses a band of coefficients below the largest area.
+
+We first define the Potts pressure and prove convergence. Section~\ref{sec:formal} states the joint formal theorem. Sections~\ref{sec:geometry}--\ref{sec:plane} prove it. Section~\ref{sec:physical} gives the specializations, including the proofs of Theorems~\ref{th:ising} and~\ref{th:scan}.
+
+\section{The Potts pressure in two weights}\label{sec:model}
+
+For an integer \(q\ge2\), each spin now takes one of \(q\) colours. The field favours colour 1. With \(J_{\rm P},H_{\rm P}>0\) the Hamiltonian is
+\[
+ \mathcal H^{\rm P}_\Lambda
+ =-J_{\rm P}\sum_{\{i,j\}\in E_\Lambda}\mathbf1_{\{\sigma_i=\sigma_j\}}
+  -H_{\rm P}\sum_{i\in\Lambda}\mathbf1_{\{\sigma_i=1\}} .
+\]
+Divide every Boltzmann weight by the weight of the configuration with all spins in colour 1. A disagreeing bond and an unfavoured site now cost, respectively,
+\[
+                 x=e^{-\beta J_{\rm P}},\qquad t=e^{-\beta H_{\rm P}} .
+\]
+Thus \(x\) is the ratio of the weight of an unequal pair to that of an equal pair. If \(s(\sigma)\) counts disagreeing bonds and \(n(\sigma)\) counts unfavoured sites, the normalized pressure is
+\[
+ f_{d,q}(t,x)=\lim_{\Lambda\uparrow\Z^d}\frac{1}{|\Lambda|}
+                \log\sum_\sigma x^{s(\sigma)}t^{n(\sigma)} .
+\]
+The physical dimensionless Potts pressure is \(f_{d,q}+d\beta J_{\rm P}+\beta H_{\rm P}\). We treat \(x,t\) as independent variables. In the two-colour case a disagreeing bond costs \(2J\) and a reversed spin costs \(2H\) in the Ising Hamiltonian. Taking \(J_{\rm P}=2J\), \(H_{\rm P}=2H\) gives
+
+\begin{equation}\label{eq:ising}
+   p_d(K,h)=dK+h+f_{d,2}(e^{-2h},e^{-2K})\qquad (h>0).
+\end{equation}
+
+For general real \(q>1\) set \(g=q-1\). On a finite graph with edge set \(E\) the free partition sum is defined by
+\begin{equation}\label{eq:fk}
+ \sum_{A\subseteq E}x^{|E|-|A|}(1-x)^{|A|}
+    \prod_{C\in\mathcal C(A)}(1+g t^{|C|}),
+\end{equation}
+where the connected components include isolated sites. This is the single-favoured-colour representation of Wu \cite{Wu}, in the form given by Shrock and Xu \cite[(1.4)--(1.5)]{SX} with \(s=1,\ v=(1-x)/x,\ w=1/t\), after multiplication by \(x^{|E|}t^{|V|}\) for vertex set \(V\). For noninteger \(q>1\) it gives a model with positive component weights \cite[(1.5)--(1.6)]{BBCK}. For integer \(q\) it follows by expanding the equal-colour interaction. We will also use boxes with exterior neighbours fixed to the favoured colour. Each edge to the exterior is included once. In \eqref{eq:fk} a component attached to a fixed exterior vertex has weight one. At real \(0<x,t\le1\) the pinned partition sum lies between \(x^{|\partial\Lambda|}\) times the free sum and the free sum, where \(|\partial\Lambda|\) counts boundary edges. Indeed one can keep all outer edges closed for the lower bound. For the upper bound each attachment only removes factors at least one. Hence the pressures agree whenever the limit exists.
+
+\subsection{Connected sets and the logarithm}
+A connected set \(S\) of sites away from the favoured colour has volume \(n=|S|\), full lattice edge boundary \(b(S)\), and internal edges \(E(S)\). Its activity in the pinned box is
+\begin{equation}\label{eq:z}
+ z_S=t^n x^{b(S)}
+ \sum_{A\subseteq E(S)}(1-x)^{|A|}x^{|E(S)|-|A|}g^{k(S,A)}.
+\end{equation}
+Here \(k(S,A)\) counts the components on the vertex set \(S\). Sum products of these activities over collections of pairwise disjoint, nonadjacent sets. The result is the pinned partition sum by decomposition into components for integer \(q\), then by polynomial identity for real \(q>1\). This is the occupied-site expansion of Hansen and Klausen \cite[Section 5, Lemma 5.1]{HK} in the present weights. The inner sum at \(x=0\) equals \(g\) for every nonempty connected \(S\).
+
+\begin{lemma}\label{lem:convergence}
+The pressure and all its mixed derivatives are given by convergent series in the variable \(t\) near zero at each \(0<x<1\). They also have a convergent expansion near \(x=0\) on every closed disk \(|t|\le t_0<1\). Both expansions come from the same series
+\[
+ f_{d,q}(t,x)=\sum_{n,s\ge1} f_{n,s}t^n x^s.
+\]
+For the pressure coefficients, at fixed \(n\) only \(s\le2dn\) occur, and at fixed \(s\) only \(n\le(s/(2d))^{d/(d-1)}\) occur.
+\end{lemma}
+
+\begin{proof}
+For a finite set \(D\) of available sites let \(Z(D)\) be the sum over compatible sets contained in \(D\), retaining the full boundary in \eqref{eq:z}. Put \(\Delta=2d\) and let \(N[S]\) denote \(S\) together with its neighbours. For \(v\in D\),
+\[
+ Z(D)=Z(D\setminus\{v\})+\sum_{v\in S\subseteq D}z_S Z(D\setminus N[S]),
+\]
+where the sum is over connected \(S\). If for some \(a>0\)
+\begin{equation}\label{eq:criterion}
+ e^{-a}\sum_{S\ni v}|z_S|e^{a(\Delta+1)|S|}<1-e^{-a},
+\end{equation}
+induction shows that each single-deletion ratio \(Z(D)/Z(D\setminus\{v\})\) is within \(1-e^{-a}\) of 1. Indeed its denominator is nonzero by induction and at most \((\Delta+1)|S|-1\) further deletions cost a factor at most \(e^a\) each. Taking logarithms of these ratios on the branch at 1 gives a uniformly bounded pressure per site.
+
+Near a fixed \(0<x<1\), write \(R=\max(1,g)\) and restrict the complex neighbourhood to \(|x|<1\). Then \(|z_S|\le[R|t|(|1-x|+|x|)^d]^n\). There are at most \(\Delta^{2n-2}\) connected sets of size \(n\) through \(v\), by traversing a doubled spanning tree. This proves \eqref{eq:criterion} for small \(|t|\).
+
+For the second regime, deleting \(r\) edges of a connected graph creates at most \(1+r\) components. Consequently
+\[
+ |z_S|\le R |x|^{b(S)}\big[|t|(|1-x|+R|x|)^d\big]^n.
+\]
+Choose \(a>0\) small and \(\alpha<1\) with \(t_0e^{a(\Delta+1)}<\alpha\). For small enough \(|x|\) the bracket times \(e^{a(\Delta+1)}\) is at most \(\alpha\). If \(B(S)\) counts exterior neighbouring vertices, then \(B(S)\le b(S)\). Independent site percolation of density \(\alpha\) gives
+\(\sum_{S\ni v}\alpha^{|S|}(1-\alpha)^{B(S)}\le1\)
+by disjointness of the possible finite clusters of \(v\). As \(b(S)\ge2d\), the left side of \eqref{eq:criterion} is at most \(e^{-a}R(|x|/(1-\alpha))^{2d}\) for \(|x|<1-\alpha\). This proves the claimed convergence criterion.
+
+Finally, give the sites separate fugacities. A monomial in the logarithm has connected support, since on disconnected supports the restricted sum factors. At any total degree \(n\) the support and multiplicities have only finitely many possibilities up to translation. Each placement count divided by volume tends to one. In particular every \(f_{n,s}\) belongs to \(\Q[g]\). The degree in \(x\) is at most \(2dn\) by \eqref{eq:z}, including in products. Each factor of volume \(v\) costs at least \(2dv^{(d-1)/d}\) boundary edges by the projection inequality proved below. Summing costs gives the other bound in the lemma. Thus the Taylor coefficients converge. The uniform bounds and Cauchy estimates on slightly smaller disks give convergence of the pressure and its derivatives, first in the expansion variable of each regime and locally uniformly in the other variable. The two constructions agree near the origin.
+\end{proof}
+
+\section{A joint theorem for Potts pressures}\label{sec:formal}
+
+Let \(i\) range over a finite list of models. Take integers \(d_i\ge2\), real \(q_i>1\) and positive real numbers \(c_i,\lambda_i,\mu_i\). When several indices have the same \((d_i,\lambda_i,\mu_i)\), require their \(c_i\)'s to be distinct. For instance, for distinct quadruples \((d_i,q_i,\lambda_i,\mu_i)\) one may take \(c_i=1/(q_i-1)\). This choice gives each unfavoured site a common total weight before interactions.
+
+Introduce independent variables \(X,U\). The exponents in each variable lie in the additive semigroups \(M=\sum_i\N_0\lambda_i\) and \(N=\sum_i\N_0\mu_i\), respectively. Define
+\begin{equation}\label{eq:jet}
+ \jet_{iab}=\left[(t\partial_t)^a(x\partial_x)^b f_{d_i,q_i}(t,x)\right]_
+     {\,t=c_i U^{\mu_i},\ x=X^{\lambda_i}}\qquad (a,b\ge0).
+\end{equation}
+Thus a term \(f_{n,s}t^n x^s\) becomes \(f_{n,s} n^a s^b c_i^n X^{\lambda_i s}U^{\mu_i n}\).
+We call the exponent of \(X\) the cost. There are finitely many exponents in either semigroup below any fixed bound, so products of series are defined coefficient by coefficient.
+
+\begin{theorem}[Two independent weights]\label{th:formal}
+Under the preceding hypotheses the series \(\jet_{iab}\) are algebraically independent over the fraction field of the ring of finite sums
+\[
+             \C[X^w U^v:w\in M,\ v\in N].
+\]
+\end{theorem}
+
+For example, the theorem compares the two- and three-state models in the same dimension at the same bond weight and at field weights \(U\) and \(U/2\). The distinction in the scales matters. At a shared unscaled field weight the extreme coefficients in our proof would be proportional to \(q_i-1\). Their cancellation in a linear combination would leave the question open.
+
+\begin{lemma}\label{lem:integer}
+It suffices to prove Theorem~\ref{th:formal} when all \(\lambda_i,\mu_i\) are positive integers.
+\end{lemma}
+\begin{proof}
+Clear a proposed polynomial relation to finite coefficients. On the rational span of the \(\lambda_i\)'s approximate the values of a basis by rational numbers, extending linearly over \(\Q\). Require positivity of the generators and preserve distinctions between unequal generators and between the finitely many unequal exponents of that coordinate appearing in the coefficients. These are finitely many open conditions. Multiply by a common denominator and repeat separately for the \(\mu_i\)'s. The resulting polynomial remains nonzero and the distinctness condition on the \(c_i\)'s is preserved.
+
+The substitution respects all equalities of exponent sums. Each new exponent has only finitely many preimages in the old semigroup, since the positive integer images bound the total number of generators in a representation. Regrouping products is therefore legitimate. Formula \eqref{eq:jet} has factors \(n^a s^b\) independent of the rates, so we obtain a relation for the integer list. We may choose a new minimal relation after this reduction.
+\end{proof}
+
+\section{Surface cost and the logarithm}\label{sec:geometry}
+
+Write \(B_d(n)\) for the least edge boundary of \(n\) lattice sites, \(B_d(0)=0\), and \(V_d(s)=\max\{n:B_d(n)\le s\}\). For a finite set each occupied coordinate line contributes at least two boundary edges in its direction. The product of the \(d\) coordinate projection sizes is at least \(n^{d-1}\) by the Loomis--Whitney inequality \cite{LW}. To see the discrete case, take a uniformly chosen site in the set. Expand its entropy \(\log n\) by the chain rule in coordinate order. In the entropy of each projection, an included coordinate is conditioned on at most the same previous coordinates, so its contribution can only increase. Summing over projections counts each coordinate \(d-1\) times, and each projection entropy is at most the logarithm of its support size. Hence
+\begin{equation}\label{eq:envelope}
+ B_d(n)\ge2dn^{(d-1)/d},\qquad V_d(s)\le (s/(2d))^{d/(d-1)} .
+\end{equation}
+The minimum boundary is nondecreasing. Removing a site of maximal coordinate sum takes away at most \(d\) internal bonds, so it cannot increase the boundary.
+
+\begin{lemma}\label{lem:top}
+For \(n\ge1\), if \(B_d(n)=s\), the coefficient \(f_{n,s}\) equals \(g\) times the number of translation classes of minimizing sets of size \(n\).
+\end{lemma}
+\begin{proof}
+Take any \(k\) nonempty finite sets. Translate them successively so the next set starts one unit beyond the current maximal first coordinate and two extreme sites agree in all the other coordinates. Each step creates at least one bond and keeps all sites distinct. Therefore
+\[
+ B_d\Big(\sum_{\ell=1}^k|S_\ell|\Big)
+       \le\sum_{\ell=1}^k b(S_\ell)-2(k-1).
+\]
+This test on translated copies applies even to repeated or overlapping sets in the logarithm. At cost \(B_d(n)\) every product with \(k\ge2\) is excluded. It also follows that a minimizer is connected, since otherwise joining its components would lower its boundary. Only a single activity with the constant term \(g\) of its inner polynomial remains. Each translation class contributes once per site in the limit.
+\end{proof}
+
+\begin{lemma}[One extra layer]\label{lem:layer}
+For \(d\ge3\), \(L\) a positive integer and \(0\le r\le L^{d-1}\),
+\begin{equation}\label{eq:layer}
+ B_d(L^d+r)=2dL^{d-1}+B_{d-1}(r).
+\end{equation}
+In particular, with \(A=2dL^{d-1}\) and \(0\le v<2(d-1)L^{d-2}\),
+\begin{equation}\label{eq:invert}
+ V_d(A+v)\le L^d+\left(\frac{v}{2(d-1)}\right)^{(d-1)/(d-2)}.
+\end{equation}
+Equality holds at \(v=2(d-1)m^{d-2}\) for integers \(0\le m<L\).
+\end{lemma}
+\begin{proof}
+Lev and Rudnev \cite[Theorem 1 and (9), (11) in the preprint]{LR} minimize the sum of the coordinate projection sizes by initial segments of the cube order. These sets are downsets, so each occupied line is an interval. Their boundary is twice that minimum. The recursion at a cube in their equation (9) gives \eqref{eq:layer}, with the closed box at the upper endpoint. Monotonicity then keeps the volume below \(L^d+L^{d-1}\) in \eqref{eq:invert}. Apply \eqref{eq:envelope} on the face. The cube on the face realizes equality at the indicated costs.
+\end{proof}
+
+Figure~\ref{fig:layer} illustrates the calculation. In three dimensions the construction gives \(L^3+m^2\) sites at cost \(6L^2+4m\). The extra \(m^2\) sites cost only the four sides of a square because the new top replaces the covered part of the old one.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x={(.345cm,0cm)},y={(.18cm,.115cm)},z={(0cm,.345cm)},line join=round]
+\draw[fill=ink!6,draw=ink] (0,0,0)--(8,0,0)--(8,0,8)--(0,0,8)--cycle;
+\draw[fill=ink!18,draw=ink] (8,0,0)--(8,8,0)--(8,8,8)--(8,0,8)--cycle;
+\draw[fill=ink!2,draw=ink] (0,0,8)--(8,0,8)--(8,8,8)--(0,8,8)--cycle;
+\foreach \i in {1,...,7}{
+ \draw[ink!34,very thin] (\i,0,0)--(\i,0,8)--(\i,8,8);
+ \draw[ink!34,very thin] (0,0,\i)--(8,0,\i)--(8,8,\i);
+ \draw[ink!34,very thin] (0,\i,8)--(8,\i,8)--(8,\i,0);}
+\draw[draw=sea,fill=sea!70] (2,2,8)--(4,2,8)--(4,2,9)--(2,2,9)--cycle;
+\draw[draw=sea,fill=sea!95] (4,2,8)--(4,4,8)--(4,4,9)--(4,2,9)--cycle;
+\draw[draw=sea,fill=sea!20] (2,2,9)--(4,2,9)--(4,4,9)--(2,4,9)--cycle;
+\draw[sea,thin] (3,2,8)--(3,2,9)--(3,4,9) (2,3,9)--(4,3,9)--(4,3,8);
+\draw[ink,thin,|<->|] (0,0,-.55)--(8,0,-.55) node[midway,below]{\small \(L=8\)};
+\draw[sea,thin] (2,3,9)--(0,3,10) node[left]{\small \(m=2\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Sites & Boundary edges\\
+\midrule
+Cube & \(512\) & \(384\)\\
+Extra layer, net & \(+4\) & \(+8\)\\
+\midrule
+Total & \(516\) & \(392\)\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{A cubic droplet with one partial layer. Each cell represents a site and each exposed face a boundary edge. Varying the side of the layer changes its volume quadratically and its contribution to the boundary linearly.}\label{fig:layer}
+\end{figure}
+
+\section{Isolating a large droplet}\label{sec:isolate}
+
+Assume a relation exists after Lemma~\ref{lem:integer}. Let \(P\) be a nonzero polynomial in finitely many of the entries \eqref{eq:jet}, with coefficients in \(\C[X,U]\), vanishing on the series. Choose it of least total degree in those entries. This degree is positive. For each variable that occurs, the corresponding formal partial of \(P\) is nonzero and has smaller degree. Its evaluation is therefore nonzero.
+
+Let \(d\) be the smallest dimension occurring and \(p=d/(d-1)\). Among the occurring models of that dimension put
+\[
+ R_*=\max_i\frac{\mu_i}{\lambda_i^p},\qquad
+ \Phi(w)=R_*\left(\frac{w}{2d}\right)^p .
+\]
+Call the maximizers tied. At cost \(w\) the \(U\)-degree of a tied entry is at most \(\Phi(w)\) by \eqref{eq:envelope}. Every other entry has bound \(\theta\Phi(w)+O(1)\) with a common \(\theta<1\). Indeed higher dimensions have smaller powers. For \(d\ge3\) select just the tied models of smallest \(\lambda_i\), hence with common \((\lambda,\mu)\). In the plane select all tied models. Write \(I\) for the selected indices of the occurring derivatives, using \(\alpha=(i,a,b)\).
+
+Let \(h_0\) be the least \(X\)-order among the evaluated partials in \(I\), and set \(A_\alpha(U)=[X^{h_0}](\partial_\alpha P)(\jet)\). These are polynomials, at least one nonzero. For \(S>h_0\) replace each selected series by its terms of cost strictly below \(S\), leaving all the others unchanged. Denote the resulting family by \(\jet^{<S}\). Then
+\begin{equation}\label{eq:linear}
+  \sum_{\alpha\in I} A_\alpha(U)[X^S]\jet_\alpha
+          =-[X^{S+h_0}]P(\jet^{<S}).
+\end{equation}
+Indeed, expand at the full family in powers of the removed tails. Two tails cost at least \(2S>S+h_0\). For a single tail the evaluated partial starts at cost at least \(h_0\), leaving only the cost \(S\) of that tail. This selective version of the argument in \cite[Appendix G]{LLQS2} lets us control a competitor even when its leading growth agrees with that of the selected model.
+
+We give a common estimate for the right side. The factors from the coefficients of \(P\) use nonnegative costs and bounded \(U\)-degrees. If all entry costs are at most \(S/2\), their total degree is at most
+\[
+              (2^{1-p}+o(1))\Phi(S).
+\]
+Indeed sum \(w^p\le (S/2)^{p-1}w\) within the budget \(S+h_0\). If an untied entry costs \(w>S/2\), superadditivity bounds the total by
+\(\theta\Phi(w)+\Phi(S+h_0-w)+O(1)\).
+Convexity reduces the maximum to the two endpoints of \([S/2,S+h_0]\). Both leading ratios to \(\Phi(S)\) are strictly below one. It remains to control a tied entry above half the cost.
+
+\subsection{Separation in dimensions at least three}\label{sec:high}
+Take integers \(L/4\le m\le L/3\), and set
+\[
+ c=2(d-1)m^{d-2},\quad A=2dL^{d-1},\quad s=A+c,\quad
+ S=\lambda s,\quad N_*=L^d+m^{d-1},\quad D_*=\mu N_* .
+\]
+Then \(D_*\sim\Phi(S)\). We show that the \(U\)-degree on the right of \eqref{eq:linear} lies below \(D_*\) by an amount tending to infinity uniformly in this range.
+
+\paragraph{Selected entries.}
+A large selected factor has cost \(\lambda r\), where \(s/2<r\le s-1\). Its degree is at most \(\mu V_d(r)\), while the remaining terms have degree at most \(\Phi(S+h_0-\lambda r)+O(1)\). Bound \(V_d(r)\) by \eqref{eq:envelope} up to \(A\), then by \eqref{eq:invert}. The combined bound is convex on each interval, so it suffices to check \(s/2,A,s-1\). At the first point the limiting ratio is \(2^{1-p}\). At \(A\) the gap is at least \(\mu m^{d-1}-O(c^p)\), which diverges since \((d-2)p<d-1\). At \(s-1\) the lost volume is at least
+\[
+ m^{d-1}\big[1-(1-1/c)^{(d-1)/(d-2)}\big]
+ \ \ge\ m^{d-1}/c=m/(2(d-1)).
+\]
+The remaining budget there is bounded. This proves the claimed gap for selected factors.
+
+\paragraph{Other entries with the same leading growth.}
+For a tied but unselected model \(j\), write
+\[
+ \lambda_j=\rho^{d-1}\lambda,\qquad
+ \mu_j=\rho^d\mu,\qquad
+ \rho=(\mu_j/\mu)/(\lambda_j/\lambda)>1.
+\]
+The number \(\rho\) is rational. Restrict \(L\) to multiples of a common integer so that every \(L/\rho\) is integral. If this factor costs \(w>S/2\), let \(v=S+h_0-w\). For \(0\le v\le\lambda c+h_0\) the unscaled boundary budget is at most
+\[
+  2d(L/\rho)^{d-1}+(c+h_0/\lambda)/\rho^{d-1}.
+\]
+The extra term is strictly within the range of \eqref{eq:invert} for the cube \(L/\rho\) when \(L\) is large. Thus the degree of the large factor is at most
+\[
+ \mu L^d+\mu m^{d-1}\rho^{-1/(d-2)}(1+o(1)).
+\]
+The exponent follows from \(d-(d-1)^2/(d-2)=-1/(d-2)\). The remaining degree is \(O(c^p)=o(m^{d-1})\), leaving a strict proportional loss on the layer. For \(\lambda c+h_0\le v\le S/2+h_0\) use convexity of \(\Phi(S+h_0-v)+\Phi(v)\). At the lower endpoint the bound is \(\mu L^d+o(m^{d-1})\), and at the upper endpoint its ratio to \(D_*\) tends to \(2^{1-p}\).
+
+\paragraph{The coefficient that cannot cancel.}
+Take the highest degree \(e\) of the nonzero \(A_\alpha\). By Lemmas~\ref{lem:top} and~\ref{lem:layer}, at degree \(D_*+e\) the left side of \eqref{eq:linear} divided by the common positive number of extremal sets is
+\begin{equation}\label{eq:sharp}
+ \sum_i (q_i-1)c_i^{N_*} P_i(N_*,s),\qquad
+ P_i(v,z)=\sum_{a,b} [U^e]A_{iab}(U)\,v^a z^b ,
+\end{equation}
+where absent terms are zero and the sum runs over the selected models. At least one polynomial is nonzero. Choose the largest \(c_i\) among those with nonzero polynomial. This index is unique by hypothesis. Its polynomial stays nonzero as a polynomial of \(L,m\) because the Jacobian of \((N_*,s)\) is
+\[
+ 2d(d-1)L^{d-2}m^{d-3}\big((d-2)L-(d-1)m\big)>0
+ \qquad(1/4<m/L<1/3).
+\]
+In fact the image contains an open set. Pick a rational slope in this interval on which one nonzero homogeneous part stays nonzero. Along integer multiples on that ray satisfying the divisibility requirements, the chosen polynomial has a nonzero leading term in \(L\). After division by the largest exponential in \eqref{eq:sharp}, every competing term is exponentially small times a polynomial. This contradicts the gap just proved and proves Theorem~\ref{th:formal} when the smallest occurring dimension is at least three.
+
+\section{Separating the planar models}\label{sec:plane}
+
+The layer argument degenerates for \(d=2\), because a partial row has constant additional perimeter. We use the dependence on area at fixed perimeter instead. The profile below occurs in the enumeration of convex lattice polygons \cite[(3.26) in the preprint]{PO} and was used for the planar Ising logarithm in \cite[(33)--(40)]{LT2} and \cite[Propositions 6--7]{Allverse}. We include the counting argument to specify multiplicities for the Potts model.
+
+\begin{lemma}\label{lem:corners}
+For \(0\le j<L\) we have \(f_{L^2-j,4L}=(q-1)h_j\), where
+\[
+ H(z)=\sum_{j\ge0} h_j z^j=
+    \left(\sum_{\ell\in\Z} z^{\ell^2}\right)
+    \prod_{n\ge1}(1-z^n)^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+The even perimeter is at least \(4L\) by \eqref{eq:envelope}, since \(4\sqrt{L^2-j}>4L-2\). Removing \(j\) consecutive cells from a corner along one side realizes this bound. A minimizer is connected by Lemma~\ref{lem:top}. Its bounding rectangle has side sum at most \(2L\), and a smaller sum would give area at most \(L^2-L\). Equality forces every occupied row and column to be an interval. Write the ordered sides as \(L+\ell,L-\ell\). The missing area \(j-\ell^2\) is less than either side, since \(j-\ell^2<L-\ell^2\le L-|\ell|\). There is a full row and a full column. Relative to their intersection any missing site forces all sites farther towards its corner in both coordinates to be missing. Conversely four corner partitions of the prescribed missing area leave a common full row and column, since the sums of widths and heights are each at most that area. They therefore give exactly the required sets. Only translations are identified. The ordered sides give the theta sum and the corners give four partition factors. Apply Lemma~\ref{lem:top}.
+\end{proof}
+
+Choose \(S\) through positive multiples of all \(4\lambda_i\) in the tied group. Write \(L_i=S/(4\lambda_i)\) and \(D_*=\mu_i L_i^2=R_*S^2/16\). All tied factors are now selected. For any one of cost \(w>S/2\), truncation gives \(w\le S-1\). Convexity at the endpoints of \([S/2,S-1]\) gives
+\[
+             \Phi(w)+\Phi(S+h_0-w)\le D_*-\Omega(S).
+\]
+Here \(\Omega(S)\) denotes a positive lower bound proportional to \(S\) for the gap. Together with the common estimates this leaves zero on the right of \eqref{eq:linear} at every fixed offset from \(D_*\) for large \(S\).
+
+Write \(A_{iab}=\sum_k a_{iabk}U^k\). For a fixed integer \(n\), extract degree \(D_*-n\) on the left. By Lemma~\ref{lem:corners}, for all sufficiently large \(S\) we obtain
+\[
+ 0=\sum_{\substack{i,k\\j=(n+k)/\mu_i\in\N_0}}
+ (q_i-1)c_i^{D_*/\mu_i-j}h_j
+ \sum_{a,b}a_{iabk}
+       \left(\frac{D_*-n-k}{\mu_i}\right)^a(S/\lambda_i)^b.
+\]
+Keep the models with largest \(\gamma=\log(c_i)/\mu_i\) among the nonzero partial coefficients. Dividing by \(\exp(\gamma D_*)\) leaves, for each fixed \(n\), a polynomial in \(S\) tending to zero. It must vanish identically. Two retained indices cannot have equal \(\mu_i\), since that would also force equal \(\lambda_i\) and \(c_i\).
+
+Multiply the resulting identity by \(e^{\gamma n}\) and collect it for all integer \(n\). With \(\Theta=z\partial_z\) it reads
+\begin{equation}\label{eq:planar}
+ \sum_{i,k}(q_i-1)e^{-\gamma k} z^{-k}
+ \sum_{a,b} a_{iabk}
+ \left(\frac{R_* S^2/16-\Theta}{\mu_i}\right)^a
+ (S/\lambda_i)^b H(z^{\mu_i})=0 .
+\end{equation}
+The identity is polynomial in \(S\) with Laurent-series coefficients. At least one coefficient in \(S\) gives a nonzero family of Laurent-polynomial differential operators. Indeed
+\((S,Y)\mapsto((R_* S^2/16-Y)/\mu_i,S/\lambda_i)\)
+has a polynomial inverse, and different \(k\)'s give different Laurent powers to the left of the operators.
+
+\begin{lemma}\label{lem:profiles}
+For distinct positive integers \(a\), no finite sum \(\sum_a T_a(z,\Theta) H(z^a)\) vanishes identically unless all the operators \(T_a=\sum_k z^kP_{ak}(\Theta)\) vanish. Here the \(P_{ak}\) are polynomials with complex coefficients and \(k\) may be negative.
+\end{lemma}
+\begin{proof}
+The Laurent series converge for \(0<|z|<1\). Put \(z=e^{-\tau}\) with \(\tau>0\). The Jacobi and Dedekind transformations \cite{DLMF} give
+\[
+ H(e^{-y})=\frac{y^{3/2}}{4\pi^{3/2}}\exp\left(\frac{2\pi^2}{3y}-\frac y6\right)
+ \left(\sum_{\ell\in\Z}e^{-\pi^2\ell^2/y}\right)
+ \prod_{n\ge1}(1-e^{-4\pi^2 n/y})^{-4}.
+\]
+For \(y=a\tau\), write \(B_a\) for the prefactor including the exponential. The last two factors form an analytic function of \(e^{-\pi^2/y}\) with constant term one. After any fixed number of \(\tau\)-derivatives, the error from replacing their product by one remains exponentially small up to powers of \(1/\tau\).
+
+Since \(\Theta=-\partial_\tau\), dividing \(T_a B_a\) by \(B_a\) gives a sum of exponentials \(e^{-k\tau}\) times rational functions of \(\tau\). Each nonzero polynomial \(P_{ak}\) of degree \(m\) gives a nonzero rational factor, with pole order \(2m\) at zero if \(m>0\). These terms cannot cancel identically. Clear denominators in this finite sum and let \(\tau\) grow. The smallest \(k\) dominates at positive infinity. The sum is meromorphic at zero and thus has a first nonzero Laurent term. Consequently the smallest \(a\) with nonzero operator has dominant growth \(\exp(2\pi^2/(3a\tau))\) up to powers of \(\tau\), which is incompatible with a zero sum.
+\end{proof}
+Applying Lemma~\ref{lem:profiles} to the indicated coefficient of \eqref{eq:planar} proves Theorem~\ref{th:formal} in the remaining case.
+
+\section{From formal coefficients to physical functions}\label{sec:physical}
+
+Passing to a one-parameter family can introduce relations between functions that were independent in two parameters. We use two different arguments to rule this out. When one parameter is fixed, a determinant with algebraic coefficients survives evaluation. When both parameters vary, the arithmetic hypothesis on their rates lets us distinguish the exponents directly.
+
+\begin{theorem}[Specializations of the Potts family]\label{th:potts}
+Retain the hypotheses of Theorem~\ref{th:formal}. Take all the derivatives in \eqref{eq:jet} before making any substitution.
+\begin{enumerate}
+\item If \(q_i,c_i,\lambda_i\) are algebraic, put \(x_i=e^{-\lambda_i}\) and \(t_i=c_i e^{-\mu_i y}\). The resulting functions of \(y\) for large \(y\) are algebraically independent over \(\C(e^{-\mu_i y}:i)\).
+\item If \(q_i,c_i,\mu_i\) are algebraic and all \(c_i e^{-\mu_i}<1\), put \(t_i=c_i e^{-\mu_i}\) and \(x_i=e^{-\lambda_i y}\). The same assertion holds over \(\C(e^{-\lambda_i y}:i)\).
+\item If \(\spanq\{\lambda_i\}\cap\spanq\{\mu_i\}=\{0\}\), put \(x_i=e^{-\lambda_i y}\), \(t_i=c_i e^{-\mu_i y}\). The resulting functions for large \(y\) are algebraically independent over the field generated over \(\C\) by all the indicated exponentials. No algebraicity of the parameters is required in this part.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part 1 take distinct columns \(U^v\prod_\alpha\jet_\alpha^{m_\alpha}\), with \(v\in N\) and nonnegative integer multiplicities of finite support. Any finite list of such columns is linearly independent over the fraction field of \(\C[X^w:w\in M]\) by Theorem~\ref{th:formal} and the independence of the monomials in \(U\). View the rows as the coefficients of successive \(U\)-exponents. Some finite square minor using all these columns is nonzero, since the row span must have full dimension.
+
+At any fixed \(U\)-exponent the entries are finite sums in \(X^w\) by Lemma~\ref{lem:convergence}. Their coefficients lie in \(\Q(q_i,c_i:i)\) by the finite expansion and the translation count. The determinant therefore has algebraic coefficients. After grouping equal exponents, the substitution \(X^w\mapsto e^{-w}\) preserves this nonzero determinant by the Lindemann--Weierstrass theorem in its linear form. Only the small ring containing the entries is evaluated. Arbitrary complex coefficients in a hypothetical relation after evaluation are excluded by the rank of the resulting complex matrix.
+
+The specialized series converge absolutely at large \(y\) by Lemma~\ref{lem:convergence}. Uniqueness follows by dividing by the exponential of the least cost with nonzero coefficient and letting \(y\) tend to infinity. Absolute convergence at one smaller \(y\) gives domination. Clearing a putative relation over the stated field now contradicts the independence of the columns.
+
+For part 2 interchange the roles of the exponent sets. At a fixed \(X\)-cost the entries are polynomials in the allowed powers of \(U\) by the volume bound. The condition on each \(t_i\) gives convergence near \(x_i=0\). For part 3, addition \((w,v)\mapsto w+v\) is injective on the two semigroups by the span condition. After clearing coefficients the least nonzero exponent of a formal expression survives, and absolute convergence gives the assertion as before.
+\end{proof}
+
+In particular, for distinct triples \((d_i,q_i,\lambda_i)\) with algebraic \(q_i>1,\lambda_i>0\), part 1 with \(c_i=1/(q_i-1)\) and \(\mu_i=1\) proves joint independence over \(\C(U)\) of the normalized high-field functions at \(x_i=e^{-\lambda_i}\). For a single common bond weight one may instead take all \(\lambda_i=1\) in the formal theorem and specialize \(X\) to any value in \((0,1)\) transcendental over \(\Q(q_i,c_i:i)\). In this case polynomial evaluation suffices.
+
+There is also a generic statement for several couplings in fixed ratios. In part 1 keep only the hypotheses of Theorem~\ref{th:formal} and set \(x_i=e^{-s\lambda_i}\) for a common scale \(s>0\). The conclusion holds outside a countable set of scales, even for real parameters. Indeed, each chosen nonzero minor becomes a finite sum of exponentials in \(s\) with distinct rates after grouping. Such a sum is not identically zero, as one sees by letting \(s\) grow and comparing its slowest term. Its zeros are isolated. There are only countably many finite lists of columns. This argument alone gives no test for an individual scale.
+
+\subsection{Allowing differential equations in the coefficients}
+A meromorphic germ in \(y\) is differentially algebraic over \(\C(y)\) if it satisfies a nonzero polynomial equation over that field involving finitely many of its derivatives. We use the following elementary fact to allow such coefficients.
+
+\begin{lemma}\label{lem:da}
+Let \(D\) be a derivation on a field of characteristic zero and \(B\) a differential subfield. Suppose the elements \(D^k G_j\), for all \(k\ge0\) and all indices \(j\) in a family, are algebraically independent over \(B\). They remain so over any differentially algebraic extension of \(B\) in the same field.
+\end{lemma}
+\begin{proof}
+The differential field generated over \(B\) by the finitely many coefficients of a proposed relation has finite ordinary transcendence degree \(c_0\). Indeed, for each coefficient choose a differential polynomial of least order and then of least degree in its highest derivative. Its partial in that derivative does not vanish at evaluation, and successive differentiations solve for every higher derivative.
+
+Within the finitely many rows involved, say \(k\) rows, take a nonzero relation of least order \(r\) and then of least total degree in the order-\(r\) variables over this field. Some occurring order-\(r\) variable has a nonzero evaluated partial derivative. Differentiating \(j\) times produces the derivatives of order \(r+j\) linearly with those same evaluated partials as coefficients. Thus one can solve successively for \(m\) higher derivatives of a single row. The transcendence degree over \(B\) through order \(r+m\) is at most \(k(r+m+1)-m+c_0\), contradicting independence for \(m>c_0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:ising} and~\ref{th:scan}]
+For Theorem~\ref{th:ising} take \(q_i=2,\ c_i=1,\ \lambda_i=2K_i,\ \mu_i=2,\ y=h\) in Theorem~\ref{th:potts}(1). For each \(i,b\), successive field derivatives run through the row indexed by \(a\), up to nonzero powers of \(-2\). The exponential base is a differential field. Lemma~\ref{lem:da} permits adjoining \(h\) and all germs differentially algebraic over \(\C(h)\), since \(h'=1\). Formula \eqref{eq:ising} changes each entry by an invertible scaling and an affine or constant term in this enlarged field.
+
+For Theorem~\ref{th:scan} use part 3 with \(\lambda_i=2J_i,\ \mu_i=2|H_i|,\ y=\beta\) and the same \(q_i,c_i\). Spin reversal handles negative \(H_i\). In the two independent Euler derivatives \(E=x\partial_x,\ T=t\partial_t\), the derivative along the curve is \(D=-\lambda_i E-\mu_i T\). The pair \(D,T\) is an invertible linear change from \(E,T\). Their monomials of any fixed total order therefore give an invertible change at that order. Apply Lemma~\ref{lem:da} to the rows generated by repeated \(D\) on each \(T^a f_{d_i,2}\), then undo the change of basis and use \eqref{eq:ising}.
+
+In either case first continue independence over the elementary exponential base from the large-parameter interval to any positive interval by real analyticity \cite{Ott}, clearing denominators. Apply the differential-field argument locally there. This avoids any assumption that arbitrary meromorphic coefficient germs continue along the whole axis.
+\end{proof}
+
+\section{Can other pressures supply a formula?}\label{sec:unary}
+
+Suppose the square-lattice pressure were available as an exact function of two variables. Could we combine its values and derivatives with familiar functions of one variable to get the cubic pressure? We allow any finite number of derivatives evaluated at the given weights. We even allow the one-variable functions to be chosen for this particular problem. Each such function is holomorphic in one complex variable, or real analytic in one real variable.
+
+Set \(x=X,\ t_i=c_iU\) in Theorem~\ref{th:formal}, with distinct \(c_i\) for models of the same dimension. Work at positive \(X,U\) in a common connected domain of convergence containing a neighbourhood of the origin. Write \(F_i(X,U)=f_{d_i,q_i}(c_iU,X)\).
+
+\begin{corollary}\label{cor:unary}
+Fix a target \(F_j\). Start with \(X,U\), constants and any finite selection of the other \(F_i\) and their mixed derivatives at \((X,U)\). No finite sequence of arithmetic operations and applications of analytic functions of one variable gives \(F_j\) on an open set where the operations are defined.
+\end{corollary}
+
+\begin{proof}
+Following Ostrowski \cite[Section 3, before Theorem 4]{Ostrowski}, count how many algebraically independent derivatives a formula can produce. Give the formula free access to the field generated by \(X,U\) and \emph{all} mixed derivatives of the other models, including their pressures. Differentiating any element of this field in either variable keeps us in the field.
+
+For each application of a one-variable function \(\phi\) to an intermediate expression \(A\), adjoin
+\[
+             \phi(A),\ \phi'(A),\ \ldots,\ \phi^{(m)}(A).
+\]
+The chain and product rules put every derivative of the final result through total order \(m\) in the enlarged field. Thus \(r\) such applications supply at most \(r(m+1)\) independent quantities over the starting field, even when the applications are nested.
+
+The target supplies \((m+1)(m+2)/2\) independent derivatives through the same order. Indeed Theorem~\ref{th:formal} gives independence over the starting field by clearing denominators. Ordinary derivatives and the Euler derivatives in \eqref{eq:jet} differ by invertible triangular changes at positive \(X,U\). Any analytic identity would continue after clearing denominators and would hold for the convergent series at the origin. The quadratic count exceeds \(r(m+1)\) for large \(m\).
+\end{proof}
+
+The distinction between two inputs and one is essential. If only a single variable varies, one arbitrary analytic function could be the answer. The corollary also leaves open algorithms that repeatedly evaluate another two-variable pressure at new arguments, or take an infinite limit.
+
+\section{Physical consequences and limits}\label{sec:physicalexamples}
+
+At fixed \(K\), magnetization and its field derivatives probe fluctuations of the total spin. The exchange energy measures the alignment of neighbouring spins. Theorem~\ref{th:ising} shows that even the entire list of magnetic responses supplies no finite polynomial equation for that energy whenever \(e^{-2K}\) is transcendental. For example, on the cubic lattice one can add the square-lattice pressure and any of its responses at the same \(K,h\) without changing the conclusion.
+
+A temperature scan gives a second way to see the physical distinction. Hold \(J>0,H\ne0\) fixed, with \(|H|/J\) irrational, and write \(p=p_d(\beta J,\beta H)\). Subscripts on \(p\) denote partial derivatives taken before the substitution. The internal energy \(e\) and heat capacity \(C_H\) per site involve changes in both reduced variables. Alongside the magnetization and the susceptibility with respect to the physical field, they satisfy
+\begin{gather*}
+ M=p_h,\qquad e=-Jp_K-Hp_h,\\
+ \chi_H=\partial_H M=\beta p_{hh},\qquad \frac{dM}{d\beta}=Jp_{Kh}+Hp_{hh},\\
+ \frac{C_H}{k_{\rm B}}=\beta^2\big(J^2p_{KK}+2JH p_{Kh}+H^2p_{hh}\big).
+\end{gather*}
+Consequently the six functions
+\[
+              p,\quad M,\quad e,\quad \chi_H,\quad
+              \frac{dM}{d\beta},\quad \frac{C_H}{k_{\rm B}}
+\]
+are algebraically independent over \(\C(\beta)\). Indeed the first line recovers \(p_h,p_K\) from \(M,e\). The next two lines successively recover \(p_{hh},p_{Kh},p_{KK}\) because \(J,\beta>0\). This is an invertible linear change of the derivatives in Theorem~\ref{th:scan}.
+
+In particular, no polynomial identity determines the heat capacity from the other five functions at the same temperature throughout an open interval. The thermodynamic relation \(C_H/k_{\rm B}=-\beta^2\,de/d\beta\) remains valid. It uses a further derivative, which is absent from the five inputs. Nor does algebraic independence preclude accurate numerical approximations or imply statistical independence of the underlying fluctuations.
+
+At rational \(|H|/J\) distinct pairs of powers of the two weights can coincide along the scan, so the proof no longer separates them. At zero field spin reversal forces every existing odd field derivative to vanish. These results concern identities on intervals and leave the value and arithmetic nature of the zero-field critical coupling open.
+
+\subsection*{Lean companion}
+The accompanying Lean~4 project \cite{Lean} proves an abstract algebraic-independence criterion for families of power series. It verifies the first variation with its quadratic remainder, nonvanishing of evaluated partials in a minimal relation, and the selective truncation identity \eqref{eq:linear}. The criterion assumes eventual vanishing on the truncated side and detection of each nonzero leading combination. Separate lemmas verify discrete boundary estimates under explicit geometric hypotheses and the finite-minor argument for specialization under injective evaluation. The construction of the Potts series, the lattice isoperimetric input, the full degree comparisons and noncancellation for these models, and the analytic and arithmetic specialization inputs remain mathematical arguments in this paper. The project does not certify the physical theorems end to end.
+
+\subsection*{Authorship and use of AI}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Allverse} ALLVERSE Team.
+Mixed derivatives of the low-temperature pressure of the three-dimensional Ising model.
+\arx{2612.38610v1} (2026).
+
+\bibitem{BBCK} M. Biskup, C. Borgs, J. T. Chayes and R. Koteck\'y.
+Gibbs states of graphical representations of the Potts model with external fields.
+\href{https://doi.org/10.1063/1.533183}{\emph{J. Math. Phys.} \textbf{41}, 1170--1210 (2000)}.
+
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/20.7.E32}{Jacobi transformation, (20.7.32)} and
+\href{https://dlmf.nist.gov/23.18.E5}{Dedekind eta transformation, (23.18.5)}.
+
+\bibitem{HK} U. T. Hansen and F. R. Klausen.
+Strict monotonicity, continuity and bounds on the Kert\'esz line for the random-cluster model on \(\Z^d\).
+\emph{J. Math. Phys.} \textbf{64}, 013302 (2023). \arx{2206.07033v2}.
+
+\bibitem{Helminen} J. Helminen.
+Beyond free fermions: differential transcendence of the six-vertex free energy, magnetic-field 2D Ising susceptibility, and generic AQFT observables.
+\href{https://hexagonmath.org/2612.07162}{Hexagon 2612.07162} (2026).
+\href{https://aixiv.online/abs/2612.10570}{aiXiv 2612.10570}.
+
+\bibitem{Lean} K. H\"ubner.
+\emph{Mixed Potts pressure derivatives. Lean companion}, version 0.1.0, 30 December 2026.
+Lean 4.29.0 and Mathlib v4.29.0. \href{https://github.com/huebner21/ising-potts-mixed-derivatives/tree/3091b2cb0e935f6ae7f334dbc26550a494cc2101/Lean}{Lean source and axiom audit on GitHub}.
+
+\bibitem{LR} V. F. Lev and M. Rudnev.
+Minimizing the sum of projections of a finite set.
+\arx{1610.02504v2} (2016).
+\href{https://doi.org/10.1007/s00454-018-9975-2}{Journal version, Theorem 2.1}.
+
+\bibitem{LLQS1} J. Li, Y. Li, Y. Qi and H.-Y. Sun.
+Differential transcendence and non-holonomicity of the three-dimensional Ising model.
+\arx{2612.02396v1} (2026).
+
+\bibitem{LLQS2} J. Li, Y. Li, Y. Qi and H.-Y. Sun.
+An exact solution to the three-dimensional Ising model: the arithmetic construction.
+\arx{2612.31314v1} (2026).
+
+\bibitem{LW} L. H. Loomis and H. Whitney.
+An inequality related to the isoperimetric inequality.
+\href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{\emph{Bull. Amer. Math. Soc.} \textbf{55}, 961--962 (1949)}.
+
+\bibitem{LT1} R. Luo and J. Tian.
+Droplets obstruct Onsager-type solutions of the Ising model in a magnetic field.
+\arx{2610.20569v1} (2026).
+
+\bibitem{LT2} R. Luo and J. Tian.
+Galois conjugation, droplet growth, and the differential transcendence of the Ising model in nonzero field.
+\arx{2611.08033v1} (2026).
+
+\bibitem{Ostrowski} A. Ostrowski.
+\"Uber Dirichletsche Reihen und algebraische Differentialgleichungen.
+\emph{Math. Z.} \textbf{8}, 241--298 (1920).
+English translation by E. C. Hansen, Y. Stone and J. Wolfson, \arx{2211.02088}.
+
+\bibitem{Ott} S. Ott.
+Weak mixing and analyticity of the pressure in the Ising model.
+\arx{1905.12928}.
+\href{https://doi.org/10.1007/s00220-019-03606-1}{Journal version}.
+
+\bibitem{PO} T. Prellberg and A. L. Owczarek.
+On the asymptotics of the finite-perimeter partition function of two-dimensional lattice vesicles.
+\href{https://doi.org/10.1007/s002200050565}{\emph{Comm. Math. Phys.} \textbf{201}, 493--505 (1999)}. \arx{cond-mat/9809156}.
+
+\bibitem{SX} R. Shrock and Y. Xu.
+Exact results on Potts model partition functions in a generalized external field and weighted-set graph colorings.
+\arx{1009.1182} (2010).
+
+\bibitem{Wu} F. Y. Wu.
+Percolation and the Potts model.
+\href{https://doi.org/10.1007/BF01014303}{\emph{J. Stat. Phys.} \textbf{18}, 115--123 (1978)}.
+\end{thebibliography}
+\end{document}
